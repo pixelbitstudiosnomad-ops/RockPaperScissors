@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoot! group rock paper scissors</title>
+<meta name="claude:search" content="A party game of rock paper scissors for a whole group, played online in rounds. Everyone throws at once; with the underdog rule the rarest shape wins when all three appear, and you can call your shot or hit mirror rounds. Sticker-style cartoon hands on a sunny yellow table, with chat, reactions and voice chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d1a12);--table:light-dark(#ffe17a,#2a2518);--card:light-dark(#fffdf6,#332d1f);--ink:light-dark(#191510,#fbf3df);--mute:light-dark(#6b5d3c,#c2b48f);--line:light-dark(#191510,#0b0905);--red:#ff4b3e;--blue:#2f6ff3;--mint:#20b38f;--skin:#ffc59a;--skin2:#f2a877;--r:18px;--sh:0 4px 0 var(--line)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.disp{font-family:'Lilita One',Impact,system-ui,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="h-rock" viewBox="0 0 120 120">
+      <rect x="38" y="96" width="44" height="22" rx="4" fill="var(--sleeve,var(--blue))" stroke="#191510" stroke-width="5"/>
+      <rect x="20" y="42" width="80" height="62" rx="24" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="22" y="28" width="22" height="34" rx="11" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="41" y="24" width="22" height="36" rx="11" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="60" y="25" width="22" height="35" rx="11" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="78" y="31" width="20" height="31" rx="10" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="28" y="64" width="54" height="22" rx="11" fill="var(--skin2)" stroke="#191510" stroke-width="5" transform="rotate(-8 55 75)"/>
+    </symbol>
+    <symbol id="h-paper" viewBox="0 0 120 120">
+      <rect x="38" y="98" width="44" height="20" rx="4" fill="var(--sleeve,var(--blue))" stroke="#191510" stroke-width="5"/>
+      <rect x="32" y="14" width="14" height="52" rx="7" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="47" y="6" width="14" height="58" rx="7" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="62" y="9" width="14" height="56" rx="7" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="77" y="20" width="13" height="46" rx="6.5" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="12" y="52" width="14" height="38" rx="7" fill="var(--skin)" stroke="#191510" stroke-width="5" transform="rotate(-38 19 71)"/>
+      <rect x="28" y="48" width="64" height="56" rx="22" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <path d="M44 70q16 10 32 0" fill="none" stroke="var(--skin2)" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="h-scissors" viewBox="0 0 120 120">
+      <rect x="38" y="96" width="44" height="22" rx="4" fill="var(--sleeve,var(--blue))" stroke="#191510" stroke-width="5"/>
+      <rect x="30" y="4" width="15" height="60" rx="7.5" fill="var(--skin)" stroke="#191510" stroke-width="5" transform="rotate(-16 38 60)"/>
+      <rect x="52" y="2" width="15" height="62" rx="7.5" fill="var(--skin)" stroke="#191510" stroke-width="5" transform="rotate(14 60 60)"/>
+      <rect x="20" y="44" width="80" height="60" rx="24" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="60" y="30" width="21" height="33" rx="10.5" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="78" y="35" width="19" height="29" rx="9.5" fill="var(--skin)" stroke="#191510" stroke-width="5"/>
+      <rect x="28" y="66" width="52" height="21" rx="10.5" fill="var(--skin2)" stroke="#191510" stroke-width="5" transform="rotate(-8 54 76)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ LOGIN ============ -->
+<style>
+#login{min-height:100%;display:grid;place-items:center;padding:24px 16px 40px}
+.hero{width:100%;max-width:980px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(64px,13vw,132px);color:var(--ink);text-shadow:5px 5px 0 var(--red);transform:rotate(-3deg);transform-origin:left}
+.hero .tag{font-size:clamp(18px,2.6vw,22px);font-weight:800;margin:14px 0 18px;max-width:30ch}
+.trio{display:flex;gap:4%;align-items:flex-end}
+.trio svg{width:30%;aspect-ratio:1;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+.trio svg:nth-child(1){animation:bob 1.8s ease-in-out infinite;--sleeve:var(--red)}
+.trio svg:nth-child(2){animation:bob 1.8s .3s ease-in-out infinite;--sleeve:var(--blue)}
+.trio svg:nth-child(3){animation:bob 1.8s .6s ease-in-out infinite;--sleeve:var(--mint)}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--table);border:3px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:none;border-radius:10px;padding:10px;font-weight:800;min-height:44px}
+.seg button.on{background:var(--ink);color:var(--card)}
+label.f{display:block;font-weight:800;font-size:14px;margin-bottom:12px}
+label.f .hint{display:block;font-weight:700;color:var(--mute);font-size:13px;margin-top:6px}
+.rejoin{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--mint);color:#06281f;border:3px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-weight:800}
+.rejoin span{flex:1}
+label.f input{display:block;width:100%;margin-top:6px;padding:12px 14px;font-size:16px;border:3px solid var(--line);border-radius:12px;background:var(--bg);outline:0}
+#code{text-transform:uppercase;letter-spacing:.25em;font-weight:900}
+.swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:6px 0 16px}
+.swatches button{aspect-ratio:1;border-radius:50%;border:3px solid var(--line);padding:0;display:grid;place-items:center;font-family:'Lilita One';font-size:18px;color:#191510}
+.swatches button.on{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:3px solid var(--line);border-radius:14px;background:var(--card);font-weight:900;box-shadow:var(--sh);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.go{background:var(--red);color:#fff}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.wide{width:100%;font-size:18px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--red);font-weight:800;min-height:1.4em;margin:10px 0 0;font-size:14px}
+.small{font-size:13px;color:var(--mute);margin:12px 0 0}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:14px}.trio{max-width:360px}}
+</style>
+<section id="login">
+  <div class="hero">
+    <div>
+      <h1>Shoot!</h1>
+      <p class="tag">Rock paper scissors for the whole gang. Everyone throws at once, round after round, until one hand is left standing.</p>
+      <div class="trio" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><use href="#h-rock"/></svg>
+        <svg viewBox="0 0 120 120"><use href="#h-paper"/></svg>
+        <svg viewBox="0 0 120 120"><use href="#h-scissors"/></svg>
+      </div>
+    </div>
+    <form class="panel" id="loginForm" autocomplete="off">
+      <div class="seg" role="tablist">
+        <button type="button" class="on" data-mode="create">New room</button>
+        <button type="button" data-mode="join">Join with code</button>
+      </div>
+      <div class="rejoin hidden" id="rejoin"></div>
+      <label class="f">Your name<input id="name" maxlength="16" placeholder="e.g. Ananya" required></label>
+      <label class="f">Secret word<input id="word" maxlength="30" placeholder="anything you'll remember" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <small class="hint">If you close the tab, hit back or switch phones, join again with the same name and secret word to get your seat back.</small></label>
+      <div style="font-weight:800;font-size:14px">Your colour</div>
+      <div class="swatches" id="swatches"></div>
+      <label class="f hidden" id="codeWrap">Room code<input id="code" maxlength="5" placeholder="ABCDE" inputmode="text"></label>
+      <button class="btn go wide" id="goBtn" type="submit">Create room</button>
+      <p class="err" id="loginErr"></p>
+      <p class="small">2 to 12 players. Voice chat runs in your browser, peer to peer. <button type="button" class="linkbtn" data-help>How to play</button></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<style>
+#game{min-height:100%;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--bg);border-bottom:3px solid var(--line)}
+.chip{display:flex;align-items:center;gap:8px;border:3px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-weight:900;min-height:44px}
+.chip b{letter-spacing:.18em}
+.mid{flex:1;text-align:center;line-height:1.1}
+.mid .disp{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid small{display:block;font-weight:800;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){.mid .disp{font-size:19px}.top{gap:6px;padding:8px}.ib{width:44px;height:44px}}
+.ib{width:46px;height:46px;border:3px solid var(--line);border-radius:14px;background:var(--card);display:grid;place-items:center;padding:0;box-shadow:0 3px 0 var(--line)}
+.ib svg{width:22px;height:22px}
+.ib.live{background:var(--mint);color:#fff}
+.ib.off{background:var(--red);color:#fff}
+.sndm{display:none}@media(max-width:480px){#sndBtn{display:none}.sndm{display:block}}
+.vbar{display:none;text-align:center;font-size:13px;font-weight:800;padding:6px 10px;background:var(--mint);color:#06281f;border-bottom:3px solid var(--line)}
+.vbar.on{display:block}
+.layout{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:16px;padding:16px;max-width:1240px;width:100%;margin:0 auto}
+.col{display:flex;flex-direction:column;gap:14px}
+.mnav{display:none}
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr;padding:12px 12px 84px}
+  body[data-view=play] .side{display:none}
+  body[data-view=chat] .main{display:none}
+  .mnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:3px solid var(--line)}
+  .mnav button{min-height:46px;border:3px solid var(--line);border-radius:12px;background:var(--card);font-weight:900}
+  .mnav button.on{background:var(--ink);color:var(--card)}
+  .chip .lbl{display:none}
+}
+</style>
+<section id="game" class="hidden">
+  <header class="top">
+    <button class="chip" id="codeChip" title="Copy invite link"><span class="lbl">Room</span><b id="codeTxt">-----</b></button>
+    <div class="mid"><div class="disp" id="phaseTxt">Lobby</div><small id="subTxt"></small></div>
+    <button class="ib" id="helpBtn" data-help title="How to play" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><path d="M12 18h.01"/></svg></button>
+    <button class="ib" id="micBtn" title="Voice chat" aria-label="Voice chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="ib" id="sndBtn" title="Sounds" aria-label="Sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button class="ib" id="menuBtn" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  </header>
+  <div class="vbar" id="vbar"></div>
+  <div class="menu hidden" id="menu">
+    <button data-m="rules">How to play</button>
+    <button data-m="sound" class="sndm">Sound on/off</button>
+    <button data-m="leave mic">Leave voice</button>
+    <button data-m="lobby" class="hostonly">Back to lobby (host)</button>
+    <button data-m="away">Step out (keep my seat)</button>
+    <button data-m="leave" class="danger">Leave room for good</button>
+  </div>
+  <main class="layout">
+    <div class="col main">
+      <!-- stage -->
+      <style>
+      .stage{position:relative;background:var(--table);border:3px solid var(--line);border-radius:24px;box-shadow:0 6px 0 var(--line);padding:18px;overflow:hidden;min-height:230px}
+      .stage::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(255,255,255,.35),transparent 60%);pointer-events:none}
+      .stage h2{font-size:clamp(32px,6vw,52px);text-align:center;position:relative}
+      .stage .sub{text-align:center;font-weight:800;color:var(--mute);margin:6px auto 0;max-width:52ch;position:relative}
+      .bar{height:12px;border:3px solid var(--line);border-radius:99px;background:var(--card);overflow:hidden;margin:14px auto 0;max-width:420px;position:relative}
+      .bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
+      .bigs{display:flex;justify-content:center;gap:4%;margin-top:12px;position:relative}
+      .bigs svg{width:min(26%,150px);aspect-ratio:1}
+      .shake svg{animation:pump .65s ease-in-out infinite}
+      @keyframes pump{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-22px) rotate(-8deg)}}
+      .chant{font-size:clamp(44px,10vw,88px)!important;color:var(--red);text-shadow:4px 4px 0 var(--line);animation:slam .35s cubic-bezier(.3,1.7,.5,1)}
+      @keyframes slam{from{transform:scale(2.2);opacity:0}}
+      .counts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;position:relative}
+      .cnt{display:flex;align-items:center;gap:6px;border:3px solid var(--line);background:var(--card);border-radius:999px;padding:2px 12px 2px 4px;font-weight:900}
+      .cnt svg{width:38px;height:38px}
+      .cnt.win{background:var(--mint);color:#06281f}
+      .cnt.zero{opacity:.4}
+      .you{display:inline-block;margin:12px auto 0;padding:6px 14px;border:3px solid var(--line);border-radius:999px;font-weight:900;background:var(--card)}
+      .you.good{background:var(--mint);color:#06281f}.you.bad{background:var(--red);color:#fff}.you.meh{background:var(--card)}
+      .center{text-align:center;position:relative}
+      .winhand{width:min(40%,170px);aspect-ratio:1;display:block;margin:4px auto 0;animation:slam .5s cubic-bezier(.3,1.7,.5,1)}
+      @media(max-width:600px){.stage{min-height:0;padding:14px}.bigs svg{width:min(24%,96px)}.winhand{width:110px}.stage .sub{font-size:14.5px}}
+      .settag{position:relative;text-align:center;font-weight:900;margin:0 0 4px;color:var(--blue)}
+      .chart{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin-top:12px}
+      .rule{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px 12px 3px 4px;font-size:14px;font-weight:700}
+      .rule .emo{font-size:20px;width:28px}
+      .rule svg{width:28px;height:28px}
+      .cnt .emo{width:38px;font-size:26px}
+      .winhand.emo{font-size:clamp(84px,18vw,130px);width:auto}
+      .pwline{color:var(--ink)!important}
+      .linkbtn{background:none;border:0;padding:0;color:var(--blue);font-weight:900;text-decoration:underline;text-underline-offset:3px}
+      .mirror-tag{position:absolute;top:12px;right:12px;background:var(--blue);color:#fff;border:3px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:900;font-size:13px;transform:rotate(4deg);z-index:2}
+      </style>
+      <div class="stage" id="stage"></div>
+
+      <!-- throw pad -->
+      <style>
+      .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+      .pick{position:relative;border:3px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 6px 0 var(--line);padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .1s,box-shadow .1s,background .15s}
+      .pick svg{width:min(100%,120px);aspect-ratio:1}
+      .pick span{font-family:'Lilita One';font-size:clamp(18px,3vw,24px)}
+      .pick:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+      .pick.on{background:var(--red);color:#fff;transform:translateY(4px) rotate(-2deg);box-shadow:0 2px 0 var(--line)}
+      .pick.on svg{animation:pump .9s ease-in-out infinite}
+      .pick:disabled{opacity:.5;cursor:default}
+      .pick .k{position:absolute;top:6px;left:10px;font-size:12px;font-weight:900;opacity:.55}
+      .pad.five .pick span:last-child{font-size:clamp(13px,2.4vw,18px)}
+      @media(max-width:600px){.pad.five{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+      .emo{display:inline-grid;place-items:center;aspect-ratio:1;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+      .pick .emo{width:min(100%,120px);font-size:clamp(44px,8vw,70px);filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
+      .pick.on .emo{animation:pump .9s ease-in-out infinite}
+      #powers{margin-top:16px}
+      .pws{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+      .pw{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;text-align:left;border:3px solid var(--line);border-radius:16px;background:var(--blue);color:#fff;padding:10px 12px;box-shadow:0 4px 0 var(--line)}
+      .pw .pe{grid-row:span 2;font-size:30px}
+      .pw b{font-family:'Lilita One';font-weight:400;font-size:19px}
+      .pw small{font-size:12.5px;font-weight:700;opacity:.92;line-height:1.3}
+      .pw:disabled{background:var(--card);color:var(--mute);box-shadow:none}
+      .pw:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+      .armed{display:block;margin:0 0 10px;padding:8px 12px;border:3px dashed var(--line);border-radius:14px;font-weight:900;background:var(--card)}
+      .padhint{text-align:center;font-weight:800;color:var(--mute);font-size:14px;margin:12px 0 0}
+      </style>
+      <div id="padWrap">
+        <div class="pad" id="pad"></div>
+        <p class="padhint" id="padHint"></p>
+        <div id="powers" class="hidden"></div>
+      </div>
+
+      <!-- seats -->
+      <style>
+      .seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+      .lives{color:var(--red);font-size:15px;letter-spacing:1px}.lives s{text-decoration:none;opacity:.3}.seat.win .lives{color:#0b3d30}
+      .seat{position:relative;display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:8px 10px;min-height:66px;transition:transform .2s,opacity .3s}
+      .seat.me{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+      .seat.win{background:var(--mint);color:#06281f;animation:hop .5s}
+      .seat.lose{animation:wob .5s}
+      .seat.out{opacity:.45}
+      .seat.out .nm{text-decoration:line-through}
+      @keyframes hop{40%{transform:translateY(-8px)}}
+      @keyframes wob{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+      .av{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-family:'Lilita One';font-size:20px;color:#191510}
+      .av.talk{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--mint)}
+      .av .dot{position:absolute;right:-4px;bottom:-4px;width:14px;height:14px;border-radius:50%;border:3px solid var(--card);background:#9b9384}
+      .av .dot.on{background:var(--mint)}
+      .seat .info{flex:1;line-height:1.2}
+      .seat .nm{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .seat .st{font-size:13px;font-weight:800;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+      .seat.win .st{color:#0b3d30}
+      .seat .thr{width:48px;height:48px;flex:none;animation:slam .4s cubic-bezier(.3,1.7,.5,1)}
+      .seat .thr.emo{font-size:34px;width:48px;height:48px}
+      .pill{white-space:nowrap}
+      .pill .emo{width:18px;font-size:13px}
+      .od{display:block;margin:6px 0 0;font-size:13.5px;font-weight:700;color:var(--mute)}
+      h4 .od{display:inline;margin-left:6px}
+      .pill{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:900;padding:0 7px;border-radius:999px;border:2px solid currentColor}
+      .pill svg{width:18px;height:18px}
+      .x{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:3px solid var(--line);background:var(--card);font-weight:900;line-height:1;padding:0}
+      .bub{position:absolute;left:24px;top:-18px;font-size:30px;pointer-events:none;animation:rise 1.6s ease-out forwards;z-index:3}
+      @keyframes rise{to{transform:translateY(-46px) scale(1.3);opacity:0}}
+      .sechead{display:flex;justify-content:space-between;align-items:baseline;margin:2px 2px 8px}
+      .sechead h3{font-size:22px}
+      .sechead span{font-weight:800;color:var(--mute);font-size:14px}
+      </style>
+      <div>
+        <div class="sechead"><h3 id="seatTitle">Players</h3><span id="seatNote"></span></div>
+        <div class="seats" id="seats"></div>
+      </div>
+
+      <!-- lobby settings -->
+      <style>
+      .opts{display:grid;gap:12px}
+      .opt h4{margin:0 0 6px;font-size:15px;font-weight:900}
+      .segs{display:flex;flex-wrap:wrap;gap:6px}
+      .segs button{min-height:40px;padding:6px 12px;border:3px solid var(--line);border-radius:12px;background:var(--card);font-weight:800}
+      .segs button.on{background:var(--ink);color:var(--card)}
+      .tw{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+      .twc{text-align:left;border:3px solid var(--line);border-radius:16px;background:var(--card);padding:10px 12px;box-shadow:0 3px 0 var(--line)}
+      .twc b{display:flex;justify-content:space-between;gap:6px;font-size:16px}
+      .twc b i{font-style:normal;font-size:12px;border:2px solid var(--line);border-radius:999px;padding:0 8px;background:var(--bg)}
+      .twc.on{background:var(--blue);color:#fff}
+      .twc.on b i{background:#fff;color:var(--blue)}
+      .twc small{display:block;font-size:13px;font-weight:700;margin-top:3px;opacity:.9}
+      .twc:disabled{cursor:default}
+      .lobby-go{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+      .lobby-go .go{flex:1}
+      </style>
+      <div class="panel hidden" id="lobbyPanel"></div>
+    </div>
+
+    <!-- chat -->
+    <aside class="col side">
+      <style>
+      .chat{display:flex;flex-direction:column;height:calc(100vh - 110px);position:sticky;top:90px;padding:0;overflow:hidden}
+      @media(max-width:860px){.chat{height:calc(100dvh - 170px);position:static}}
+      .chat h3{font-size:20px;padding:12px 14px;border-bottom:3px solid var(--line)}
+      .log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+      .m{align-self:flex-start;max-width:90%;background:var(--table);border:2px solid var(--line);border-radius:14px;padding:6px 10px;overflow-wrap:anywhere}
+      .m b{display:block;font-size:12px;font-weight:900}
+      .m.mine{align-self:flex-end;background:var(--blue);color:#fff}
+      .m.mine b{display:none}
+      .m.sys{align-self:center;background:none;border:0;color:var(--mute);font-size:13.5px;text-align:center;font-weight:800;padding:2px 6px;max-width:100%}
+      .reacts{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto;scrollbar-width:none}
+      .reacts button{flex:none;width:42px;height:40px;border:2px solid var(--line);border-radius:12px;background:var(--table);font-size:20px;padding:0}
+      .send{display:flex;gap:8px;padding:10px}
+      .send input{flex:1;padding:11px 12px;font-size:16px;border:3px solid var(--line);border-radius:12px;background:var(--bg);outline:0}
+      </style>
+      <div class="panel chat">
+        <h3>Table talk</h3>
+        <div class="log" id="log"></div>
+        <div class="reacts" id="reacts"></div>
+        <form class="send" id="sendForm"><input id="msg" maxlength="240" placeholder="Talk trash, bluff, cheer…"><button class="btn blue">Send</button></form>
+      </div>
+    </aside>
+  </main>
+  <nav class="mnav"><button data-v="play" class="on">Game</button><button data-v="chat">Chat <span id="unread"></span></button></nav>
+</section>
+
+<!-- modal, toast, confetti -->
+<style>
+.menu{position:fixed;right:12px;top:70px;z-index:30;display:flex;flex-direction:column;background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:6px;min-width:210px}
+.menu button{text-align:left;background:none;border:0;padding:12px;border-radius:10px;font-weight:800}
+.menu button:hover{background:var(--table)}
+.menu .danger{color:var(--red)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(15,12,6,.6);display:grid;place-items:center;padding:16px}
+.modal .panel{max-width:560px;width:100%;max-height:86vh;overflow-y:auto}
+.modal h2{font-size:32px;margin-bottom:8px}
+.modal p,.modal li{font-size:15.5px}
+.modal .lobby-go .btn{flex:1 1 100%}
+.rtabs{margin:4px 0 12px}
+.rbody ul{padding-left:20px}.rbody li{margin-bottom:6px}
+.pwlist{display:grid;gap:8px;margin:10px 0}
+.pwlist div{display:flex;gap:10px;align-items:flex-start}
+.pwlist .pe{font-size:26px;line-height:1.1}
+.rules-hands{display:flex;gap:8px;align-items:center;font-weight:900;margin:6px 0}
+.rules-hands svg{width:46px;height:46px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:60;background:var(--ink);color:var(--card);font-weight:800;padding:10px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.conf{position:fixed;top:-20px;width:12px;height:18px;z-index:70;pointer-events:none;border:2px solid var(--line);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<div class="modal hidden" id="modal"><div class="panel" id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+<div id="audioSink" hidden></div>
+
+<script src="socket.io/socket.io.js"></script>
+<script>
+{
+'use strict';
+/* ================= basics ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SH = ['rock', 'paper', 'scissors'];
+const LBL = { rock: 'Rock', paper: 'Paper', scissors: 'Scissors' };
+const KEYS = { rock: 'R', paper: 'P', scissors: 'S' };
+const COLORS = ['#ff8a5b', '#5bc0ff', '#7ee081', '#ffd166', '#c39bff', '#ff7aa8', '#4fd1c5', '#f6a04d', '#a3e635', '#93a5ff', '#ff6b6b', '#e5c07b'];
+const REACTS = ['😂', '🔥', '😱', '👏', '😭', '🤡', '💀', '❤️'];
+const hand = (s, cls = '') => `<svg class="${cls}" viewBox="0 0 120 120" aria-label="${LBL[s]}"><use href="#h-${s}"/></svg>`;
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+const PREVIEW = !!window.makeSocket;
+const socket = PREVIEW ? window.makeSocket() : io({ transports: ['websocket', 'polling'] });
+const emit = (ev, d = {}) => new Promise((res) => socket.emit(ev, d, (r) => res(r || {})));
+
+let S = null;            // latest state
+let skew = 0;            // server clock - local clock
+let chat = [];
+let seenChat = 0;
+let view = 'play';
+let avatar = store.get('shoot.avatar') ?? Math.floor(Math.random() * 12);
+let mode = 'create';
+let soundOn = store.get('shoot.sound') ?? true;
+let lastRevealKey = '';
+let chantTimer = null;
+let chanting = '';
+
+function toast(t, bad, ms = 2600) {
+  const el = $('#toast');
+  el.textContent = t;
+  el.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => el.classList.remove('show'), ms);
+}
+const P = (id) => S && S.players.find((p) => p.id === id);
+const myId = () => S && S.me && S.me.id;
+const nameOf = (id) => (P(id) || { name: '?' }).name;
+const avHtml = (p, extra = '') => `<span class="av ${extra}" data-av="${esc(p.id)}" style="background:${COLORS[p.avatar % 12]}">${esc((p.name || '?')[0].toUpperCase())}<i class="dot ${p.connected ? 'on' : ''}"></i></span>`;
+
+/* ================= sound ================= */
+let ac = null;
+const audio = () => { if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch {} if (ac && ac.state === 'suspended') ac.resume(); return ac; };
+function tone(f, d = .12, type = 'square', v = .08, slide = 0, delay = 0) {
+  if (!soundOn) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f + slide), t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02);
+}
+const sfx = {
+  click: () => tone(660, .06, 'triangle', .07),
+  tick: () => tone(1200, .04, 'square', .03),
+  boom: () => { tone(150, .22, 'sine', .35, -110); tone(90, .1, 'triangle', .1); },
+  win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .16, 'triangle', .1, 0, i * .09)),
+  lose: () => { tone(330, .3, 'sawtooth', .06, -200); tone(220, .4, 'sawtooth', .05, -120, .15); },
+  draw: () => { tone(440, .12, 'triangle', .08); tone(440, .12, 'triangle', .08, 0, .16); },
+  round: () => { tone(392, .1, 'square', .05); tone(587, .14, 'square', .05, 0, .1); },
+  shield: () => [880, 1320].forEach((f, i) => tone(f, .2, 'sine', .1, 0, i * .08)),
+};
+function say(word) {
+  if (!soundOn || !window.speechSynthesis) return;
+  try { const u = new SpeechSynthesisUtterance(word); u.rate = 1.25; u.pitch = 1.1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {}
+}
+
+/* ================= login ================= */
+function drawSwatches() {
+  $('#swatches').innerHTML = COLORS.map((c, i) => `<button type="button" data-i="${i}" class="${i === avatar ? 'on' : ''}" style="background:${c}" aria-label="Colour ${i + 1}">${i === avatar ? esc(($('#name').value || '?')[0].toUpperCase()) : ''}</button>`).join('');
+}
+$('#swatches').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  avatar = +b.dataset.i; store.set('shoot.avatar', avatar); drawSwatches();
+  if (S) emit('avatar', { avatar });
+});
+$('#name').addEventListener('input', drawSwatches);
+$$('.seg button[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+function setMode(m) {
+  mode = m;
+  $$('.seg button[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
+  $('#codeWrap').classList.toggle('hidden', m !== 'join');
+  $('#goBtn').textContent = m === 'join' ? 'Join room' : 'Create room';
+  $('#loginErr').textContent = '';
+}
+$('#loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  audio();
+  const name = $('#name').value.trim();
+  const word = $('#word').value.trim();
+  if (!name) return ($('#loginErr').textContent = 'Pick a name first.');
+  if (word.length < 3) return ($('#loginErr').textContent = 'Pick a secret word of at least 3 letters. You need it to get back in.');
+  store.set('shoot.name', name);
+  $('#goBtn').disabled = true;
+  const r = mode === 'join'
+    ? await emit('join', { name, word, avatar, gameId: $('#code').value.trim().toUpperCase() })
+    : await emit('create', { name, word, avatar });
+  $('#goBtn').disabled = false;
+  if (r.error) return ($('#loginErr').textContent = r.error);
+  store.set('shoot.session', { gameId: r.gameId, token: r.token });
+  store.set('shoot.last', { gameId: r.gameId, name, word });
+  if (r.rejoined) setTimeout(() => toast('Welcome back! You have your seat again.'), 300);
+});
+
+/* ================= screens ================= */
+function show(screen) {
+  $('#login').classList.toggle('hidden', screen !== 'login');
+  $('#game').classList.toggle('hidden', screen !== 'game');
+  if (screen === 'game') guardBack();
+  if (screen === 'login') showRejoin();
+}
+
+/* ---- back button: ask before leaving; the room code stays in the address so a reload lands back in the room ---- */
+let guarded = false;
+function guardBack() {
+  if (PREVIEW || guarded || !S) return;
+  guarded = true;
+  try {
+    const url = `${location.pathname}?room=${encodeURIComponent(S.id)}`;
+    history.replaceState({ shoot: 'base' }, '', url);
+    history.pushState({ shoot: 'game' }, '', url);
+  } catch {}
+}
+window.addEventListener('popstate', () => {
+  if (PREVIEW || !S) return;
+  try { history.pushState({ shoot: 'game' }, '', location.href); } catch {}
+  $('#modalBody').innerHTML = `<h2>Leave the room?</h2>
+    <p>You pressed back. If you step out, your seat is kept: your hands are picked at random while you're away, and you can rejoin room <b>${esc(S.id)}</b> any time with the same name and secret word.</p>
+    <div class="lobby-go"><button class="btn go" id="stayBtn">Stay in the game</button><button class="btn" id="leaveBtn">Step out, keep my seat</button></div>`;
+  $('#modal').classList.remove('hidden');
+  $('#stayBtn').onclick = () => $('#modal').classList.add('hidden');
+  $('#leaveBtn').onclick = async () => { $('#modal').classList.add('hidden'); await stepOut(); };
+});
+window.addEventListener('beforeunload', (e) => {
+  if (PREVIEW || !S || S.phase === 'lobby' || S.phase === 'ended') return;
+  e.preventDefault(); e.returnValue = '';
+});
+async function stepOut() {
+  Voice.leave();
+  await emit('away');
+  store.del('shoot.session');
+  S = null; guarded = false;
+  try { history.replaceState(null, '', location.pathname); } catch {}
+  show('login');
+}
+async function leaveRoom() {
+  Voice.leave();
+  await emit('leave');
+  store.del('shoot.session'); store.del('shoot.last');
+  S = null; guarded = false;
+  try { history.replaceState(null, '', location.pathname); } catch {}
+  show('login');
+}
+
+/* ---- a remembered room: one tap to get back in ---- */
+function showRejoin() {
+  const last = store.get('shoot.last'), box = $('#rejoin');
+  if (PREVIEW || !last || !last.gameId) return box.classList.add('hidden');
+  box.innerHTML = `<span>Back for room <b>${esc(last.gameId)}</b> as <b>${esc(last.name)}</b>?</span><button type="button" class="btn" id="rejoinBtn">Rejoin</button>`;
+  box.classList.remove('hidden');
+  $('#rejoinBtn').onclick = () => {
+    setMode('join');
+    $('#name').value = last.name; $('#word').value = last.word || ''; $('#code').value = last.gameId;
+    drawSwatches();
+    $('#loginForm').requestSubmit();
+  };
+}
+function setView(v) {
+  view = v;
+  document.body.dataset.view = v;
+  $$('.mnav button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'chat') { seenChat = chat.length; renderUnread(); const l = $('#log'); l.scrollTop = l.scrollHeight; }
+}
+$$('.mnav button').forEach((b) => b.addEventListener('click', () => setView(b.dataset.v)));
+setView('play');
+
+/* ================= rendering ================= */
+const now = () => Date.now() + skew;
+const PHASE = { lobby: 'Lobby', call: 'Call your shot', throw: 'Throw!', shoot: 'Shoot!', reveal: 'Results', ended: 'Game over' };
+
+function render() {
+  if (!S) return;
+  show('game');
+  const s = S.settings, me = S.me;
+  document.body.dataset.phase = S.phase;
+  $('#codeTxt').textContent = S.id;
+  $('#phaseTxt').textContent = S.phase === 'lobby' || S.phase === 'ended' ? PHASE[S.phase] : `Round ${S.round}`;
+  const alive = S.players.filter((p) => p.alive).length;
+  $('#subTxt').textContent = S.phase === 'lobby' ? `${S.players.length} in the room`
+    : S.phase === 'ended' ? (s.mode === 'elim' ? 'Last hand standing' : `${s.rounds} rounds played`)
+    : s.mode === 'elim' ? `${alive} ${alive === 1 ? 'hand' : 'hands'} left` : `of ${s.rounds} · points`;
+  $$('.hostonly').forEach((b) => b.classList.toggle('hidden', !me.isHost || S.phase === 'lobby'));
+  if (S.phase === 'call' || S.phase === 'throw') { lastSec = -1; paintBar(); }
+  renderStage(); renderPad(); renderSeats(); renderLobby();
+  if (S.phase === 'lobby' && !store.get('shoot.seenRules') && !rules.auto) { rules.auto = true; setTimeout(() => rules('basics'), 400); }
+  Voice.sync();
+}
+
+/** Only touch the DOM when the markup really changed, so taps are never lost mid-update. */
+function setHtml(el, html) { if (el._html !== html) { el._html = html; el.innerHTML = html; } }
+
+/* ---- shapes: classic hands are drawn, wild sets use their picture characters ---- */
+const shp = (set, k) => (set && set.shapes.find((x) => x.k === k)) || { k, n: LBL[k] || k, e: '?' };
+function art(k, set, cls = '') {
+  if (!set || set.key === 'classic') return hand(k, cls);
+  const s = shp(set, k);
+  return `<span class="emo ${cls}" role="img" aria-label="${esc(s.n)}">${s.e}</span>`;
+}
+const nm = (set, k) => shp(set, k).n;
+function beatsChart(set) {
+  return `<div class="chart">${set.shapes.map((a) => {
+    const v = set.beats[a.k] || {};
+    return `<span class="rule">${art(a.k, set)}<span><b>${esc(a.n)}</b> ${Object.keys(v).map((b) => `${esc(v[b])} <b>${esc(nm(set, b))}</b>`).join(', ')}</span></span>`;
+  }).join('')}</div>`;
+}
+
+function renderStage() {
+  const st = $('#stage'), s = S.settings, me = S.me, set = S.set;
+  const wild = set.key !== 'classic';
+  const mirror = S.mirror && ['call', 'throw', 'shoot', 'reveal'].includes(S.phase) ? '<span class="mirror-tag">Mirror round</span>' : '';
+  const setTag = wild && ['call', 'throw'].includes(S.phase) ? `<p class="settag">This round: ${esc(set.name)}</p>` : '';
+  let h = '';
+  if (S.phase === 'lobby') {
+    h = `<h2>Get the gang in</h2><p class="sub">Share the room code <b>${esc(S.id)}</b>. ${me.isHost ? 'Pick the rules below, then start when everyone is here.' : 'The host starts the game when everyone is here.'}</p>
+      <div class="bigs shake" aria-hidden="true">${SH.map((x) => hand(x)).join('')}</div>
+      <p class="sub"><button class="linkbtn" data-help>New here? Read how to play</button></p>`;
+  } else if (S.phase === 'call') {
+    h = `${setTag}<h2>Call your shot</h2><p class="sub">Secretly pick the shape you <i>say</i> you'll throw. Everyone's calls are shown when throwing opens. You don't have to throw what you called, but if you win with it you ${s.mode === 'elim' ? 'earn a shield that saves one life' : 'score double'}.</p><div class="bar"><i id="barI"></i></div>${wild ? beatsChart(set) : ''}`;
+  } else if (S.phase === 'throw') {
+    const calls = S.players.filter((p) => p.alive && p.call);
+    h = `${setTag}<h2>${S.mirror ? 'Throw! (losers win)' : 'Throw!'}</h2><p class="sub">${me.alive ? (me.pick ? `Locked in: <b>${esc(nm(set, me.pick))}</b>. You can still switch until the timer ends.` : 'Pick your shape below. No pick in time means a random one.') : "You're out. Watch, react and heckle."}</p>
+      <div class="bar"><i id="barI"></i></div>
+      ${calls.length ? `<p class="sub">Calls: ${calls.map((p) => `${esc(p.name)} ${esc(nm(set, p.call).toLowerCase())}`).join(' · ')}</p>` : ''}
+      ${wild ? beatsChart(set) : ''}`;
+  } else if (S.phase === 'shoot') {
+    h = `<h2 class="chant" id="chant">${esc(chanting || '…')}</h2><div class="bigs shake" aria-hidden="true">${hand('rock')}${hand('rock')}${hand('rock')}</div>`;
+  } else if (S.phase === 'reveal' && S.last) {
+    h = resultHtml(S.last, S.lastSet);
+  } else if (S.phase === 'ended') {
+    const w = S.winners.map(P).filter(Boolean);
+    const iWon = S.winners.includes(myId());
+    h = `<div class="center"><h2>${w.length ? esc(w.map((p) => p.name).join(' & ')) + (w.length > 1 ? ' share it!' : ' wins!') : 'Game over'}</h2>
+      <p class="sub">${s.mode === 'elim' ? `Last hand standing after ${S.round} rounds.` : `Top score: ${Math.max(0, ...S.players.map((p) => p.score))} points.`}</p>
+      <div class="bigs" style="margin-top:6px">${w.slice(0, 3).map((p) => `<span style="display:grid;place-items:center;gap:6px">${avHtml(p).replace('class="av', 'style="width:84px;height:84px;font-size:40px" class="av')}</span>`).join('')}</div>
+      ${iWon ? '<span class="you good">That\'s you. Unbeatable.</span>' : ''}
+      ${me.isHost ? `<div class="lobby-go" style="justify-content:center;margin-top:16px"><button class="btn go" id="againBtn">Play again</button><button class="btn" id="toLobbyBtn">Change rules</button></div>` : '<p class="sub">Waiting for the host to start the next game.</p>'}</div>`;
+  }
+  const html = mirror + h;
+  if (html === st._html) return;
+  st._html = html;
+  st.innerHTML = html;
+  paintBar();
+  const ag = $('#againBtn'); if (ag) ag.onclick = async () => { const r = await emit('start'); if (r.error) toast(r.error); };
+  const tl = $('#toLobbyBtn'); if (tl) tl.onclick = () => emit('host', { action: 'lobby' });
+}
+
+const PW = {
+  shield: { n: 'Shield', e: '🛡️', d: 'Arm it. If you lose this round, nothing happens to you (points: you still score 1).' },
+  double: { n: 'Double', e: '⚡', d: 'Arm it. If you win, the players you beat lose 2 lives (points: you score double).' },
+  swap: { n: 'Swap', e: '🔀', d: "Arm it. At the reveal your hand swaps with a random player's hand." },
+  flip: { n: 'Flip', e: '🙃', d: "Arm it in secret. This round's rules flip: losing shapes win." },
+  peek: { n: 'Peek', e: '👁️', d: 'Use while throwing. See what one random player has locked in.' },
+  heart: { n: 'Heart', e: '💖', d: 'Use any time in a round. Get 1 life back (points: +2).' },
+};
+
+function resultHtml(L, set) {
+  const me = myId(), elim = S.settings.mode === 'elim';
+  const mine = L.picks.find((x) => x.id === me);
+  const counts = `<div class="counts">${set.shapes.map((x) => `<span class="cnt ${L.win === x.k ? 'win' : ''} ${L.count[x.k] ? '' : 'zero'}">${art(x.k, set)}× ${L.count[x.k]}</span>`).join('')}</div>`;
+  const pw = L.powers.filter((x) => !x.wasted).map((x) => {
+    const a = esc(nameOf(x.id));
+    return x.kind === 'swap' ? `🔀 ${a} swapped hands with ${esc(nameOf(x.target))}`
+      : x.kind === 'flip' ? `🙃 ${a} flipped the rules`
+      : x.kind === 'double' ? `⚡ ${a} doubled ${elim ? 'the damage' : 'their points'}`
+      : `🛡️ ${a}'s shield held`;
+  });
+  const wasted = L.powers.find((x) => x.wasted && x.id === me);
+  const pwHtml = pw.length || wasted ? `<p class="sub pwline">${pw.join(' · ')}${wasted ? `${pw.length ? ' · ' : ''}Your ${PW[wasted.kind].e} ${PW[wasted.kind].n} wasn't needed this time` : ''}</p>` : '';
+  let you = '';
+  if (mine) {
+    if (L.kind === 'draw') you = '<span class="you meh">Draw. Go again.</span>';
+    else if (L.winners.includes(me)) you = `<span class="you good">You won${L.called.includes(me) ? ' and called it' : ''}${L.gained[me] ? ` · +${L.gained[me]}` : ''}${L.called.includes(me) && elim ? ' · shield earned' : ''}</span>`;
+    else if (L.saved.includes(me)) you = '<span class="you meh">Your shield saved you</span>';
+    else if (L.out.includes(me)) you = '<span class="you bad">You\'re out</span>';
+    else if (L.hit.includes(me)) { const l = (P(me) || {}).lives; you = `<span class="you bad">You lost ${L.doubled ? '2 lives' : 'a life'} · ${l} left</span>`; }
+    else you = '<span class="you bad">Lost this one</span>';
+  }
+  const flipNote = L.flipped ? ' (someone played Flip)' : '';
+  if (L.kind === 'draw') {
+    const why = L.reason === 'same' ? 'Everyone threw the same thing.' : L.reason === 'even' ? 'No shape beat all the others, and they were evenly split.' : 'No shape beat all the others, so it\'s a stand-off.';
+    return `<div class="center"><h2>Draw!</h2><p class="sub">${why}</p>${counts}${pwHtml}${you}</div>`;
+  }
+  const W = esc(nm(set, L.win));
+  const others = set.shapes.filter((x) => x.k !== L.win && L.count[x.k]);
+  const why = {
+    beats: others.map((b) => `${W} ${esc(set.beats[L.win][b.k])} ${esc(b.n)}`).join('. ') + '.',
+    mirror: `Rules flipped${flipNote}: ${W} loses to everything else on the table, so it wins.`,
+    underdog: `No shape beat all the others. ${W} was the rarest, so the underdog takes it.`,
+    crowd: `Rules flipped${flipNote} with no clear loser, so the biggest crowd wins.`,
+  }[L.reason];
+  const bits = [];
+  if (L.hit.length) bits.push(`Lost ${L.doubled ? '2 lives' : 'a life'}: <b>${esc(L.hit.map(nameOf).join(', '))}</b>`);
+  if (L.out.length) bits.push(`Out: <b>${esc(L.out.map(nameOf).join(', '))}</b>`);
+  if (L.saved.length) bits.push(`Saved: <b>${esc(L.saved.map(nameOf).join(', '))}</b>`);
+  if (L.called.length) bits.push(`Called it: <b>${esc(L.called.map(nameOf).join(', '))}</b>`);
+  if (!elim && L.winners.length) bits.push(`Winners score ${L.losers.length} each${L.doubled ? ' (doubled with ⚡)' : ''}`);
+  return `<div class="center"><h2>${W} wins!</h2>${art(L.win, set, 'winhand')}<p class="sub">${why}${bits.length ? '<br>' + bits.join(' · ') : ''}</p>${pwHtml}${counts}${you}</div>`;
+}
+
+function renderPad() {
+  const me = S.me, ph = S.phase, set = S.set;
+  const live = (ph === 'call' || ph === 'throw') && me.alive;
+  $('#padWrap').classList.toggle('hidden', !(ph === 'call' || ph === 'throw' || ph === 'shoot'));
+  const cur = ph === 'call' ? me.call : me.pick;
+  const keys = keyMap();
+  const pad = $('#pad');
+  pad.classList.toggle('five', set.shapes.length > 3);
+  pad.style.gridTemplateColumns = `repeat(${set.shapes.length},minmax(0,1fr))`;
+  setHtml(pad, set.shapes.map((x) => `<button class="pick ${cur === x.k ? 'on' : ''}" data-s="${x.k}" ${live ? '' : 'disabled'}><span class="k">${Object.keys(keys).find((k) => keys[k] === x.k).toUpperCase()}</span>${art(x.k, set)}<span>${ph === 'call' ? 'Call ' : ''}${esc(x.n)}</span></button>`).join(''));
+  const keyHint = set.key === 'classic' ? 'press R, P or S' : `press 1 to ${set.shapes.length}`;
+  $('#padHint').textContent = !me.alive ? '' : ph === 'call' ? (me.call ? `You called ${nm(set, me.call)}. Throwing opens when everyone has called.` : `Tap a shape to call it, or ${keyHint}.`)
+    : ph === 'throw' ? (me.pick ? 'Locked in. Switch any time before the buzzer.' : `Tap a shape, or ${keyHint}.`) : '';
+  renderPowers();
+}
+function keyMap() {
+  const set = S.set, m = {};
+  if (set.key === 'classic') Object.assign(m, { r: 'rock', p: 'paper', s: 'scissors' });
+  else set.shapes.forEach((x, i) => (m[i + 1] = x.k));
+  return m;
+}
+$('#pad').addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (b && !b.disabled) pick(b.dataset.s); });
+document.addEventListener('keydown', (e) => {
+  if (!S || e.target.closest('input') || !S.me) return;
+  const m = keyMap();
+  if (S.set.key === 'classic') Object.assign(m, { 1: 'rock', 2: 'paper', 3: 'scissors' });
+  const k = m[e.key.toLowerCase()];
+  if (k && (S.phase === 'call' || S.phase === 'throw') && S.me.alive) pick(k);
+});
+async function pick(x) {
+  sfx.click();
+  const ev = S.phase === 'call' ? 'call' : 'throw';
+  if (ev === 'call') S.me.call = x; else S.me.pick = x;
+  renderPad();
+  const r = await emit(ev, { shape: x });
+  if (r.error) toast(r.error);
+}
+
+function renderPowers() {
+  const box = $('#powers'), me = S.me, ph = S.phase;
+  const on = S.settings.powers && me.alive && (ph === 'call' || ph === 'throw' || ph === 'shoot');
+  box.classList.toggle('hidden', !on);
+  if (!on) return;
+  const armed = me.armed ? `<span class="armed">${PW[me.armed].e} ${PW[me.armed].n} armed. It fires at the reveal.</span>` : '';
+  const can = (k) => !me.usedPower && (ph === 'throw' || (ph === 'call' && k !== 'peek'));
+  setHtml(box, `<div class="sechead"><h3>Your power-ups</h3><span>${me.usedPower ? 'Used one this round' : 'One per round'}</span></div>${armed}
+    <div class="pws">${me.powers.length ? me.powers.map((k, i) => `<button class="pw" data-p="${k}" data-i="${i}" ${can(k) ? '' : 'disabled'}><span class="pe">${PW[k].e}</span><b>${PW[k].n}</b><small>${esc(PW[k].d)}</small></button>`).join('') : '<p class="padhint">No power-ups in hand. Everyone still in gets a fresh one every 3 rounds.</p>'}</div>`);
+}
+$('#powers').addEventListener('click', async (e) => {
+  const b = e.target.closest('.pw'); if (!b || b.disabled) return;
+  sfx.click();
+  const r = await emit('power', { kind: b.dataset.p });
+  if (r.error) toast(r.error);
+});
+socket.on('peek', (d) => { sfx.shield(); toast(`👁️ Peek: ${d.name} is throwing ${d.e} ${d.n} (for now…)`, false, 5000); });
+socket.on('armed', (d) => toast(`${PW[d.kind].e} ${PW[d.kind].n} armed. Nobody else knows.`));
+
+function renderSeats() {
+  const ph = S.phase, L = ph === 'reveal' ? S.last : null, me = myId(), s = S.settings;
+  const list = S.players.slice().sort((a, b) => (ph === 'lobby' ? 0 : (b.alive - a.alive) || (s.mode === 'points' ? b.score - a.score : 0)));
+  $('#seatTitle').textContent = ph === 'lobby' ? 'In the room' : s.mode === 'points' ? 'Scoreboard' : 'Hands';
+  $('#seatNote').textContent = ph === 'lobby' ? `${S.players.length} / ${S.limits.max}` : '';
+  setHtml($('#seats'), list.map((p) => {
+    const pk = L && L.picks.find((x) => x.id === p.id);
+    const cls = ['seat', p.id === me ? 'me' : '', L && L.winners.includes(p.id) ? 'win' : '', L && L.losers.includes(p.id) ? 'lose' : '', !p.alive && ph !== 'lobby' ? 'out' : ''].join(' ');
+    const tags = [];
+    if (p.id === S.hostId) tags.push('<span class="pill">host</span>');
+    if (p.spectator) tags.push('<span>watching</span>');
+    else if (ph !== 'lobby' && !p.alive) tags.push('<span>out</span>');
+    if (!p.connected) tags.push('<span>offline</span>');
+    if (p.voice) tags.push('<span class="pill">voice</span>');
+    if (ph === 'call' && p.alive) tags.push(p.called ? '<span class="pill">called</span>' : '<span>thinking…</span>');
+    if ((ph === 'throw' || ph === 'shoot') && p.alive) tags.push(p.locked ? '<span class="pill">locked in</span>' : '<span>choosing…</span>');
+    if ((ph === 'throw' || ph === 'shoot') && p.call && p.alive) tags.push(`<span class="pill">called ${art(p.call, S.set)}</span>`);
+    if (pk && pk.auto) tags.push('<span>random pick</span>');
+    if (L && L.saved.includes(p.id)) tags.push('<span class="pill">saved</span>');
+    if (L && L.called.includes(p.id)) tags.push('<span class="pill">called it</span>');
+    if (ph !== 'lobby' && s.mode === 'points') tags.push(`<span class="pill">${p.score} pts</span>`);
+    if (ph !== 'lobby' && s.mode === 'elim' && p.alive && !p.spectator) tags.push(`<span class="lives" aria-label="${p.lives} lives">${'♥'.repeat(p.lives)}<s>${'♥'.repeat(Math.max(0, s.lives - p.lives))}</s></span>`);
+    if (ph !== 'lobby' && s.mode === 'elim' && p.shield) tags.push('<span class="pill">shield</span>');
+    if (ph !== 'lobby' && s.powers && p.alive && p.powerCount) tags.push(`<span class="pill">${p.powerCount} power${p.powerCount > 1 ? 's' : ''}</span>`);
+    if (L && L.gained[p.id]) tags.push(`<span class="pill">+${L.gained[p.id]}</span>`);
+    const kick = ph === 'lobby' && S.me.isHost && p.id !== me ? `<button class="x" data-kick="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">×</button>` : '';
+    return `<div class="${cls}" data-seat="${esc(p.id)}">${avHtml(p, Voice.talking.has(p.id) ? 'talk' : '')}<div class="info"><div class="nm">${esc(p.name)}${p.id === me ? ' (you)' : ''}</div><div class="st">${tags.join('')}</div></div>${pk ? art(pk.shape, S.lastSet, 'thr') : ''}${kick}</div>`;
+  }).join(''));
+}
+$('#seats').addEventListener('click', async (e) => {
+  const k = e.target.closest('[data-kick]');
+  if (k) { const r = await emit('kick', { playerId: k.dataset.kick }); if (r.error) toast(r.error); return; }
+  const a = e.target.closest('.seat.me .av');
+  if (a && S.phase === 'lobby') { avatar = (S.players.find((p) => p.id === myId()).avatar + 1) % 12; store.set('shoot.avatar', avatar); emit('avatar', { avatar }); }
+});
+
+const TWISTS = [
+  { k: 'powers', t: 'Twisted power-ups', d: 'Everyone starts with 2 secret power-up cards: Shield, Double, Swap, Flip, Peek or Heart. A fresh one every 3 rounds. One per round.' },
+  { k: 'underdog', t: 'Underdog rule', d: 'If no shape beats all the others (rock, paper and scissors all thrown), the rarest one wins instead of a draw.' },
+  { k: 'callShot', t: 'Call your shot', d: 'Before each throw, everyone secretly calls a shape; calls are shown when throwing opens. Win with your call for a shield (or double points). Bluff away.' },
+  { k: 'mirror', t: 'Mirror rounds', d: 'Every third round flips the rules: the losing shape wins. Rock loses to scissors.' },
+];
+const OPT_DESC = {
+  mode: { elim: 'Everyone has a few lives. Lose a round, lose a life. Last player left wins.', points: 'Play a set number of rounds. Each winner scores 1 point per player they beat. Highest score wins.' },
+  shapes: { classic: 'Good old rock, paper and scissors every round.', wild: 'Every round deals a random new set: Elements, Jungle, Ocean, Fox hunt, and 5-shape sets like Space race. Who-beats-who is shown on screen.' },
+};
+function renderLobby() {
+  const box = $('#lobbyPanel');
+  const show = S.phase === 'lobby';
+  box.classList.toggle('hidden', !show);
+  if (!show) return;
+  const s = S.settings, host = S.me.isHost, dis = host ? '' : 'disabled';
+  const seg = (k, opts) => `<div class="segs">${opts.map(([v, l]) => `<button data-set="${k}" data-v="${v}" class="${String(s[k]) === String(v) ? 'on' : ''}" ${dis}>${l}</button>`).join('')}</div>`;
+  const online = S.players.filter((p) => p.connected).length;
+  setHtml(box, `<div class="sechead" style="margin-top:0"><h3>House rules</h3><span>${host ? 'You are the host' : 'Set by ' + esc(nameOf(S.hostId))}</span></div>
+    <div class="opts">
+      <div class="opt"><h4>How to win</h4>${seg('mode', [['elim', 'Last hand standing'], ['points', 'Most points']])}<p class="od">${OPT_DESC.mode[s.mode]}</p></div>
+      ${s.mode === 'elim' ? `<div class="opt"><h4>Lives each</h4>${seg('lives', [[1, '1 (sudden death)'], [2, '2'], [3, '3'], [5, '5']])}</div>` : ''}
+      ${s.mode === 'points' ? `<div class="opt"><h4>Rounds</h4>${seg('rounds', [[5, '5'], [7, '7'], [10, '10'], [15, '15']])}</div>` : ''}
+      <div class="opt"><h4>Shapes</h4>${seg('shapes', [['classic', 'Classic'], ['wild', 'Wild shapes']])}<p class="od">${OPT_DESC.shapes[s.shapes]}</p></div>
+      <div class="opt"><h4>Time to throw</h4>${seg('throwSec', [[5, '5 s'], [8, '8 s'], [10, '10 s'], [15, '15 s']])}</div>
+      <div class="opt"><h4>Twists <span class="od">tap to turn on or off</span></h4><div class="tw">${TWISTS.map((t) => `<button class="twc ${s[t.k] ? 'on' : ''}" data-tw="${t.k}" ${dis}><b>${t.t}<i>${s[t.k] ? 'On' : 'Off'}</i></b><small>${t.d}</small></button>`).join('')}</div></div>
+      <div class="lobby-go">${host ? `<button class="btn go" id="startBtn" ${online < S.limits.min ? 'disabled' : ''}>${online < S.limits.min ? 'Need one more player' : `Start with ${online} players`}</button>` : ''}<button class="btn" id="inviteBtn">Copy invite</button><button class="btn" data-help>How to play</button></div>
+    </div>`);
+}
+$('#lobbyPanel').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b || b.disabled || b.hasAttribute('data-help')) return;
+  sfx.click();
+  let r = {};
+  if (b.dataset.set) { const v = b.dataset.v; r = await emit('settings', { [b.dataset.set]: isNaN(v) ? v : Number(v) }); }
+  else if (b.dataset.tw) r = await emit('settings', { [b.dataset.tw]: !S.settings[b.dataset.tw] });
+  else if (b.id === 'startBtn') r = await emit('start');
+  else if (b.id === 'inviteBtn') invite();
+  if (r.error) toast(r.error);
+});
+document.addEventListener('click', (e) => { if (e.target.closest('[data-help]')) rules(); });
+function invite() {
+  const link = PREVIEW ? S.id : `${location.origin}${location.pathname}?room=${S.id}`;
+  navigator.clipboard?.writeText(link).then(() => toast(PREVIEW ? 'Code copied' : 'Invite link copied'), () => toast(`Room code: ${S.id}`));
+}
+$('#codeChip').addEventListener('click', invite);
+
+/* ---- timer bar ---- */
+let lastSec = -1;
+function paintBar() {
+  if (!S || !S.deadline) return;
+  const left = Math.max(0, S.deadline - now());
+  const total = S.phase === 'call' ? 9000 : S.settings.throwSec * 1000;
+  const bar = $('#barI');
+  if (bar) bar.style.transform = `scaleX(${Math.min(1, left / total)})`;
+  const sec = Math.ceil(left / 1000);
+  if ((S.phase === 'throw' || S.phase === 'call') && sec !== lastSec) {
+    lastSec = sec;
+    $('#subTxt').textContent = `${sec}s left`;
+    if (sec <= 3 && sec > 0 && ticked !== sec) { ticked = sec; sfx.tick(); }
+  }
+}
+let ticked = -1;
+(function loop() { requestAnimationFrame(loop); paintBar(); })();
+
+/* ---- moments ---- */
+function chant() {
+  clearInterval(chantTimer);
+  const words = (S && S.set ? S.set.shapes.slice(0, 3).map((x) => x.n + '…') : ['Rock…', 'Paper…', 'Scissors…']).concat('SHOOT!');
+  let i = 0;
+  const step = () => {
+    chanting = words[i];
+    const el = $('#chant');
+    if (el) { el.textContent = chanting; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+    sfx.boom(); say(words[i].replace('…', ''));
+    if (++i >= words.length) clearInterval(chantTimer);
+  };
+  step();
+  chantTimer = setInterval(step, 620);
+}
+function confetti() {
+  const cs = ['#ff4b3e', '#2f6ff3', '#20b38f', '#fffdf6', '#ffd23f'];
+  for (let i = 0; i < 70; i++) {
+    const d = document.createElement('i');
+    d.className = 'conf';
+    d.style.cssText = `left:${Math.random() * 100}vw;background:${cs[i % 5]};animation-duration:${1.8 + Math.random() * 1.8}s;animation-delay:${Math.random() * .6}s;border-radius:${i % 3 ? '3px' : '50%'}`;
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 4500);
+  }
+}
+socket.on('moment', (e) => {
+  if (e.type === 'round') { sfx.round(); chanting = ''; }
+  if (e.type === 'shoot') chant();
+  if (e.type === 'reveal') setTimeout(() => {
+    const L = S && S.last, me = myId();
+    if (!L) return;
+    if (L.kind === 'draw') sfx.draw();
+    else if (L.winners.includes(me)) sfx.win();
+    else if (L.saved.includes(me)) sfx.shield();
+    else if (L.losers.includes(me)) sfx.lose();
+    else sfx.draw();
+  }, 60);
+  if (e.type === 'end') { setTimeout(() => { sfx.win(); confetti(); }, 100); }
+});
+
+/* ================= chat ================= */
+function msgHtml(m) {
+  if (m.sys) return `<div class="m sys">${esc(m.text)}</div>`;
+  return `<div class="m ${m.from === myId() ? 'mine' : ''}"><b>${esc(m.name)}</b>${esc(m.text)}</div>`;
+}
+function renderChat() {
+  const l = $('#log');
+  const atEnd = l.scrollHeight - l.scrollTop - l.clientHeight < 60;
+  l.innerHTML = chat.map(msgHtml).join('');
+  if (atEnd) l.scrollTop = l.scrollHeight;
+  renderUnread();
+}
+function renderUnread() {
+  if (view === 'chat') seenChat = chat.length;
+  const n = chat.length - seenChat;
+  $('#unread').textContent = n > 0 ? `(${n})` : '';
+}
+socket.on('chat:sync', (list) => { chat = list || []; seenChat = chat.length; renderChat(); });
+socket.on('chat', (m) => { if (chat.some((x) => x.n === m.n)) return; chat.push(m); if (chat.length > 150) chat.shift(); renderChat(); });
+$('#sendForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const t = $('#msg').value.trim(); if (!t) return;
+  $('#msg').value = '';
+  const r = await emit('chat', { text: t });
+  if (r.error) toast(r.error);
+});
+$('#reacts').innerHTML = REACTS.map((e) => `<button type="button" data-e="${e}">${e}</button>`).join('');
+$('#reacts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) emit('react', { emoji: b.dataset.e }); });
+socket.on('react', ({ from, emoji }) => {
+  const seat = $(`[data-seat="${CSS.escape(from)}"]`);
+  if (!seat) return;
+  const s = document.createElement('span');
+  s.className = 'bub'; s.textContent = emoji;
+  seat.appendChild(s);
+  setTimeout(() => s.remove(), 1700);
+});
+
+/* ================= state + session ================= */
+socket.on('state', (st) => {
+  skew = st.serverNow - Date.now();
+  const prevPhase = S && S.phase;
+  S = st;
+  if (prevPhase !== 'shoot' && S.phase === 'shoot' && !chantTimer) chanting = 'Rock…';
+  if (S.phase !== 'shoot') { clearInterval(chantTimer); chantTimer = null; }
+  render();
+});
+socket.on('kicked', ({ reason }) => { store.del('shoot.session'); if (/removed/.test(reason)) store.del('shoot.last'); S = null; guarded = false; Voice.leave(); show('login'); $('#loginErr').textContent = reason; });
+socket.on('connect', async () => {
+  const sess = store.get('shoot.session');
+  if (sess && sess.token) {
+    const r = await emit('resume', sess);
+    if (r.error) { store.del('shoot.session'); if (/ended/.test(r.error)) store.del('shoot.last'); if (S) { S = null; guarded = false; show('login'); toast(r.error); } else showRejoin(); }
+  }
+});
+socket.on('disconnect', () => { if (S) toast('Connection lost. Reconnecting…'); });
+
+/* ================= menu ================= */
+$('#menuBtn').addEventListener('click', (e) => { e.stopPropagation(); $('#menu').classList.toggle('hidden'); $('#menu [data-m="leave mic"]').classList.toggle('hidden', !Voice.on); });
+document.addEventListener('click', (e) => { if (!e.target.closest('#menu')) $('#menu').classList.add('hidden'); });
+$('#menu').addEventListener('click', async (e) => {
+  const m = e.target.closest('button') && e.target.closest('button').dataset.m;
+  $('#menu').classList.add('hidden');
+  if (m === 'rules') rules();
+  if (m === 'sound') $('#sndBtn').click();
+  if (m === 'leave mic') Voice.leave();
+  if (m === 'lobby') emit('host', { action: 'lobby' });
+  if (m === 'leave') await leaveRoom();
+  if (m === 'away') await stepOut();
+});
+$('#sndBtn').addEventListener('click', () => { soundOn = !soundOn; store.set('shoot.sound', soundOn); paintSnd(); if (soundOn) sfx.click(); });
+function paintSnd() { $('#sndWave').style.display = soundOn ? '' : 'none'; $('#sndBtn').classList.toggle('off', !soundOn); }
+paintSnd();
+const WILD_INFO = [
+  ['Elements', '🔥 Fire burns 🌱 Plant · 🌱 Plant drinks up 💧 Water · 💧 Water puts out 🔥 Fire'],
+  ['Jungle', '🐘 Elephant tramples 🧍 Human · 🧍 Human squashes 🐜 Ant · 🐜 Ant crawls up the trunk of 🐘 Elephant'],
+  ['Fox hunt', '🦊 Fox tricks 👑 Chief · 👑 Chief bosses around 🏹 Hunter · 🏹 Hunter catches 🦊 Fox'],
+  ['Ocean', '🦈 Shark eats 🐟 Fish · 🐟 Fish slips through 🕸️ Net · 🕸️ Net traps 🦈 Shark'],
+  ['Rock Paper Scissors Lizard Spock (5 shapes)', 'Each shape beats two others and loses to two. Rock crushes lizard, lizard poisons Spock, Spock smashes scissors, and so on.'],
+  ['Space race (5 shapes)', '👽 Alien, 🤖 Robot, 🧑‍🚀 Astronaut, ☄️ Comet, 🕳️ Black hole. Each beats the next two in that circle.'],
+];
+let rulesTab = 'basics';
+function rules(tab) {
+  if (tab) rulesTab = tab;
+  const tabs = [['basics', 'Basics'], ['shapes', 'Shapes'], ['twists', 'Twists'], ['powers', 'Power-ups']];
+  const body = {
+    basics: `<p>Everyone picks a shape in secret, then all hands are revealed at once with <b>Rock… Paper… Scissors… Shoot!</b></p>
+      <div class="rules-hands">${hand('rock')} beats ${hand('scissors')} beats ${hand('paper')} beats ${hand('rock')}</div>
+      <p><b>Who wins a round:</b> the shape that beats every other shape on the table. If only rock and scissors come out, rock wins and every scissors loses.</p>
+      <p><b>Draws:</b> everyone threw the same, or all three shapes came out so nobody beats everyone (unless the Underdog rule is on).</p>
+      <p><b>Last hand standing:</b> everyone has a few lives. Lose a round, lose a life. At zero you're out, but you can still chat and talk. Last player left wins.</p>
+      <p><b>Most points:</b> a set number of rounds. Each winner scores 1 point for every player they beat, so a lone rock that crushes five scissors scores 5.</p>
+      <p><b>Timer:</b> you can switch your pick until the buzzer. No pick means a random one. On a keyboard, press R, P or S (or 1 to 5 in wild rounds).</p>`,
+    shapes: `<p><b>Classic</b> is rock, paper, scissors every round.</p>
+      <p><b>Wild shapes</b> deals a random new set each round. The screen shows who beats who while you choose, so read it before you throw.</p>
+      <ul>${WILD_INFO.map(([n, d]) => `<li><b>${n}.</b> ${d}</li>`).join('')}</ul>`,
+    twists: `<p>The host turns these on in the lobby. Mix as many as you like.</p><ul>${TWISTS.map((t) => `<li><b>${t.t}.</b> ${t.d}</li>`).join('')}</ul>`,
+    powers: `<p>With <b>Twisted power-ups</b> on, everyone starts with 2 secret cards and everyone still in gets 1 more every 3 rounds (you hold 3 at most). You can play <b>one per round</b>, while calling or throwing. Nobody sees what you play until the reveal.</p>
+      <div class="pwlist">${Object.entries(PW).map(([k, p]) => `<div><span class="pe">${p.e}</span><span><b>${p.n}.</b> ${esc(p.d)}</span></div>`).join('')}</div>
+      <p><b>Armed</b> cards (Shield, Double, Swap, Flip) fire at the reveal. Two Flips cancel each other out. A Swap can hand your loser to someone else, or steal their winner.</p>`,
+  }[rulesTab];
+  $('#modalBody').innerHTML = `<h2>How to play</h2>
+    <div class="segs rtabs">${tabs.map(([k, l]) => `<button data-rt="${k}" class="${k === rulesTab ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="rbody">${body}</div>
+    <button class="btn go wide" id="closeModal">Got it</button>`;
+  $('#modal').classList.remove('hidden');
+  $('#closeModal').onclick = () => $('#modal').classList.add('hidden');
+  store.set('shoot.seenRules', true);
+}
+$('#modalBody').addEventListener('click', (e) => { const b = e.target.closest('[data-rt]'); if (b) rules(b.dataset.rt); });
+$('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') $('#modal').classList.add('hidden'); });
+
+/* ================= voice: WebRTC mesh ================= */
+const Voice = {
+  on: false, muted: false, stream: null, peers: new Map(), ice: null, talking: new Set(), meters: new Map(),
+  async join() {
+    if (PREVIEW) return toast('Voice chat works in the hosted game. This preview runs on your device only.');
+    if (!window.RTCPeerConnection) return toast('This browser has no voice chat support.');
+    audio();
+    if (!this.ice) try { this.ice = await (await fetch('ice')).json(); } catch { this.ice = [{ urls: 'stun:stun.l.google.com:19302' }]; }
+    try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch { this.stream = null; toast('No microphone access, so you join listening only.'); }
+    this.on = true; this.muted = false;
+    if (this.stream) this.meter('me', this.stream);
+    await emit('voice', { on: true });
+    this.paint(); this.sync();
+  },
+  leave() {
+    if (!this.on) return;
+    this.on = false;
+    for (const id of [...this.peers.keys()]) this.drop(id);
+    if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
+    this.stream = null; this.meters.clear(); this.talking.clear();
+    emit('voice', { on: false });
+    this.paint();
+  },
+  toggleMute() {
+    if (!this.stream) return toast('Listening only: no microphone.');
+    this.muted = !this.muted;
+    this.stream.getAudioTracks().forEach((t) => (t.enabled = !this.muted));
+    this.paint();
+  },
+  paint() {
+    const b = $('#micBtn');
+    b.classList.toggle('live', this.on && !this.muted && !!this.stream);
+    b.classList.toggle('off', this.on && (this.muted || !this.stream));
+    b.title = !this.on ? 'Join voice chat' : this.muted ? 'Unmute' : 'Mute';
+    const n = [...this.peers.values()].filter((x) => x.pc.connectionState === 'connected').length;
+    const bar = $('#vbar');
+    bar.classList.toggle('on', this.on);
+    if (this.on) bar.textContent = `Voice on${!this.stream ? ' (listening)' : this.muted ? ' (muted)' : ''} · ${n} connected · tap the mic to ${this.muted ? 'unmute' : 'mute'}`;
+  },
+  sync() {
+    if (!this.on || !S) return;
+    const me = myId();
+    const want = new Set(S.players.filter((p) => p.id !== me && p.voice && p.connected).map((p) => p.id));
+    for (const id of want) if (!this.peers.has(id) && me < id) this.peer(id, true);
+    for (const id of [...this.peers.keys()]) if (!want.has(id)) this.drop(id);
+    this.paint();
+  },
+  peer(id, initiator) {
+    const pc = new RTCPeerConnection({ iceServers: this.ice });
+    const x = { pc, queue: [], el: null };
+    this.peers.set(id, x);
+    if (initiator) {
+      if (this.stream) this.stream.getTracks().forEach((t) => pc.addTrack(t, this.stream));
+      else pc.addTransceiver('audio', { direction: 'recvonly' });
+      pc.onnegotiationneeded = async () => { try { await pc.setLocalDescription(); socket.emit('rtc', { to: id, sdp: pc.localDescription }); } catch (e) { console.warn(e); } };
+    }
+    pc.onicecandidate = (e) => { if (e.candidate) socket.emit('rtc', { to: id, ice: e.candidate }); };
+    pc.ontrack = (e) => {
+      if (x.el) return;
+      const a = document.createElement('audio');
+      a.autoplay = true; a.playsInline = true; a.srcObject = e.streams[0] || new MediaStream([e.track]);
+      $('#audioSink').appendChild(a); x.el = a;
+      a.play().catch(() => toast('Tap anywhere to hear voice chat'));
+      this.meter(id, a.srcObject);
+    };
+    pc.onconnectionstatechange = () => {
+      this.paint();
+      if (pc.connectionState === 'failed') { this.drop(id); setTimeout(() => this.sync(), 1500); }
+    };
+    return x;
+  },
+  drop(id) {
+    const x = this.peers.get(id); if (!x) return;
+    try { x.pc.close(); } catch {}
+    if (x.el) x.el.remove();
+    this.peers.delete(id); this.meters.delete(id); this.talking.delete(id);
+  },
+  async signal({ from, sdp, ice }) {
+    if (!this.on) return;
+    let x = this.peers.get(from);
+    try {
+      if (sdp) {
+        if (sdp.type === 'offer') {
+          if (x) this.drop(from);
+          x = this.peer(from, false);
+          await x.pc.setRemoteDescription(sdp);
+          if (this.stream) this.stream.getTracks().forEach((t) => x.pc.addTrack(t, this.stream));
+          await x.pc.setLocalDescription();
+          socket.emit('rtc', { to: from, sdp: x.pc.localDescription });
+        } else if (x) await x.pc.setRemoteDescription(sdp);
+        if (x) { for (const c of x.queue) await x.pc.addIceCandidate(c).catch(() => {}); x.queue = []; }
+      } else if (ice && x) {
+        if (x.pc.remoteDescription) await x.pc.addIceCandidate(ice).catch(() => {});
+        else x.queue.push(ice);
+      }
+    } catch (e) { console.warn('rtc', e); }
+  },
+  meter(id, stream) {
+    const a = audio(); if (!a) return;
+    try {
+      const src = a.createMediaStreamSource(stream), an = a.createAnalyser();
+      an.fftSize = 512; src.connect(an);
+      this.meters.set(id, { an, buf: new Uint8Array(an.fftSize), hot: 0 });
+    } catch {}
+  },
+};
+socket.on('rtc', (d) => Voice.signal(d));
+socket.on('rtc:bye', ({ from }) => Voice.drop(from));
+$('#micBtn').addEventListener('click', () => (Voice.on ? Voice.toggleMute() : Voice.join()));
+document.addEventListener('click', () => $$('#audioSink audio').forEach((a) => a.paused && a.play().catch(() => {})));
+setInterval(() => {   // who is talking: light up their avatar
+  if (!Voice.on || !S) return;
+  let changed = false;
+  for (const [id, m] of Voice.meters) {
+    m.an.getByteTimeDomainData(m.buf);
+    let peak = 0; for (const v of m.buf) peak = Math.max(peak, Math.abs(v - 128));
+    const pid = id === 'me' ? myId() : id;
+    const muted = id === 'me' && Voice.muted;
+    m.hot = !muted && peak > 14 ? 4 : Math.max(0, m.hot - 1);
+    const on = m.hot > 0;
+    if (on !== Voice.talking.has(pid)) { on ? Voice.talking.add(pid) : Voice.talking.delete(pid); changed = true; }
+  }
+  if (changed) $$('[data-av]').forEach((el) => el.classList.toggle('talk', Voice.talking.has(el.dataset.av)));
+}, 120);
+
+/* ================= boot ================= */
+$('#name').value = store.get('shoot.name') || '';
+if (PREVIEW) $('#word').value = 'demo';
+const roomParam = new URLSearchParams(location.search).get('room');
+if (roomParam) { setMode('join'); $('#code').value = roomParam.toUpperCase().slice(0, 5); }
+drawSwatches();
+show('login');
+}
+</script>
+</body>
+</html>
